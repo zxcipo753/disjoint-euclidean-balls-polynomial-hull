@@ -1,0 +1,1361 @@
+\documentclass[11pt,twoside,letterpaper]{article}
+\usepackage[width=400pt,height=606pt,top=87pt,headheight=15pt,headsep=18pt,
+            hcentering]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\linespread{1.045}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=sc,labelsep=period]{caption}
+\usepackage{needspace}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Disjoint Euclidean balls whose polynomial hull gains interior},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Polynomial hulls of finite unions of arbitrarily separated closed unit balls},
+  pdfkeywords={polynomial convexity, congruent balls, complex tangents, several complex variables}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Peiwei Wu and Qian Peng}
+\fancyhead[CO]{\small\scshape Polynomial hulls of disjoint Euclidean balls}
+\renewcommand{\headrulewidth}{0pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+ {-3.2ex plus -1ex minus -.2ex}{1.6ex plus .2ex}%
+ {\normalfont\large\centering\scshape}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\makeatother
+\newcommand{\heading}[1]{\par\Needspace{4\baselineskip}\medskip
+  \noindent\textbf{#1.}\enspace\ignorespaces}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ball}{\overline B}
+\newcommand{\half}{\tfrac12}
+\newcommand{\tang}[1]{\operatorname{tr}_{H_{#1}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_{\R}}
+\newcommand{\hor}{\Delta_{\!H}}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+
+\title{\vspace{-2.2em}\LARGE Disjoint Euclidean balls whose\\[2pt]
+       polynomial hull gains interior}
+\author{Peiwei Wu and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 26, 2026; expanded December 27, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.05em}
+
+\begin{abstract}
+In every \(\C^n\), \(n\ge2\), we construct a finite union of disjoint
+closed Euclidean unit balls whose polynomial hull contains a closed
+ball of radius \(1/2\) disjoint from the union. The minimum distance
+between centers can exceed any prescribed bound. The centers lie in a
+complex two-plane and can be chosen on one sphere about the origin
+or, alternatively, with all real coordinates in \(\tfrac18\Z\).
+This disproves the finite-ball conjecture attributed to Bishop.
+We localize polynomial maxima on small patches of a deformed sphere.
+Translating a sheared lattice in each tangent chart separates the
+patches belonging to different charts.
+\end{abstract}
+
+\section{The finite-ball question}\label{sec:intro}
+
+Kallin \cite{K} proved that the union of three pairwise disjoint closed
+Euclidean balls in \(\C^n\) is polynomially convex. She also exhibited
+three disjoint closed polydiscs for which the conclusion fails. Does the
+roundness of the balls suffice for an arbitrary finite family?
+Vitushkin \cite[p.~213]{V} records the affirmative conjecture as
+Bishop's. We give counterexamples in every complex dimension greater
+than one.
+
+Write \(\ball_n(c,r)=\{z\in\C^n:|z-c|\le r\}\), with the Euclidean
+norm. The polynomial hull of a compact set \(K\subset\C^n\) is
+\[
+ \widehat K=\{z\in\C^n: |p(z)|\le\max_K |p|
+                   \text{ for every }p\in\C[z_1,\ldots,z_n]\}.
+\]
+Polynomial convexity means \(\widehat K=K\). See Stout \cite{S} for
+background.
+
+\begin{theorem}\label{thm:main}
+For each \(n\ge2\) there is a finite union
+\(K=\bigcup_{i=1}^N\ball_n(c_i,r_i)\) of closed Euclidean balls
+of positive radii, with \(|c_i-c_j|>r_i+r_j\) whenever \(i\ne j\),
+such that
+\[
+ \dist(0,K)>\half,\qquad \ball_n(0,\half)\subset\widehat K .
+\]
+\end{theorem}
+
+Since \(0\in\widehat K\setminus K\), this answers Bishop's question
+in the negative. Theorem~\ref{thm:main} allows the radii to differ.
+
+\heading{Unit balls at arbitrary separation}
+In fact, given any \(\Lambda>0\), we can take \(r_i=1\) for all \(i\)
+and require
+\[
+ |c_i-c_j|>\max\{\Lambda,2\}\quad(i\ne j),\qquad
+ \ball_n(0,\half)\subset\widehat K\setminus K .
+\]
+Theorem~\ref{thm:separated} gives two choices of centers in
+\(\C^2\times\{0\}\). They can have a common norm, or all their real
+coordinates can be multiples of \(1/8\). Theorem~\ref{thm:explicit}
+gives explicit scales for both choices. The number of balls may
+depend on \(\Lambda\). We do not determine the least possible \(N\)
+or decide the case \(N=4\) (see Levenberg \cite[\S 2]{L}).
+
+In one complex variable a finite union of pairwise disjoint closed
+discs has connected complement and is therefore polynomially convex.
+Thus the phenomenon begins in complex dimension two.
+
+\heading{The role of the geometry}
+Congruence alone permits quite different behavior for other convex
+bodies. Backlund and F\"allstr\"om \cite[Theorem~2.1]{BF} give three
+disjoint congruent copies of
+\(\{|z_1|^2+|z_2|^2+|z_3|^{2m}\le1\}\) in \(\C^3\) whose union has
+nontrivial hull, for a suitable integer \(m\). Kallin's theorem rules
+out \(m=1\) for such a triple.
+
+A finite union of pairwise disjoint closed balls is polynomially
+convex if all centers lie in the standard real subspace
+\(\R^n\subset\C^n\). By unitary invariance the same holds
+for a Lagrangian plane \(V\), that is, a real \(n\)-plane with
+\(iV=V^\perp\). Gorai \cite[Result~1.2 and Theorem~1.4]{G} recalls the
+real case and proves the conclusion for centers in
+\(\bigcup_{0\le\theta\le\pi/2}e^{i\theta}V\) for a fixed \(V\).
+In our higher-dimensional examples the centers lie in a common
+\emph{complex} two-plane.
+
+A large hull is possible even for a totally disconnected set.
+J\"oricke \cite{J} constructed a Cantor set on the unit sphere in \(\C^2\)
+whose hull contains a prescribed smaller concentric ball.
+For related questions about hulls of arcs and curves see Izzo and
+Stout \cite{IS}. A Cantor set admits finite partitions into disjoint
+compact sets of arbitrarily small diameter. Passing from each piece
+to a round ball containing it can destroy disjointness. Even when one
+can bound the size of a group of pieces that must be covered together,
+the radii of the resulting balls may depend on the group.
+
+There is also an obstruction to finding the extra hull points by
+spanning a surface. Nemirovski \cite{N} proved that every finite union
+\(K\) of pairwise disjoint closed balls is rationally convex. Thus
+for each \(a\notin K\) some polynomial \(q\) vanishes at \(a\) and has
+no zero on \(K\). Let a map from a connected compact Riemann surface
+with nonempty boundary be continuous, holomorphic on the interior,
+and send the boundary into \(K\). Each boundary component maps into a single ball.
+The composition with \(q\) therefore has winding number zero on each
+component, since the ball is contractible. The argument principle
+excludes \(a\) from the image of the interior.
+
+\heading{Idea of the proof}
+Let \(X=\{\rho\le0\}\) be a small deformation of the closed unit
+ball in \(\C^2\). We seek a set of boundary points on which every
+polynomial attains its maximum modulus over \(X\). To find such a
+set, maximize \(|p(z)|^2+\epsilon|z|^2\) for \(\epsilon>0\).
+A boundary point at which the real Hessian of \(\rho\) has negative
+trace on the complex tangent line cannot be a maximum. It will
+suffice to cover the remaining boundary points and let \(\epsilon\)
+decrease to zero.
+
+In a tangent frame write \(x,y\) for the coordinates along the complex
+line and \(t\) for the third real tangent coordinate. We want a periodic
+function \(\Phi\) whose horizontal Laplacian is positive off small
+patches. There is a constraint at \emph{every} height \(t\). The
+integral of the Laplacian over a horizontal period must vanish.
+A function of \(x,y\) alone would leave entire lines of exceptions in the
+\(t\)-direction. We shear a three-dimensional lattice so that the
+exceptional patches lie near isolated points in three dimensions
+and the integral constraint holds exactly.
+
+To obtain \(\rho\) we subtract a sum of localized copies of
+\(s^2\Phi(\,\cdot\,/s)\) from \(|z|^2-1\) in small charts.
+The factor \(s^2\) leaves the second derivatives at their original scale while making the displacement and the change
+of normal small. The patches within each chart have diameter much
+less than their separation. Different charts need not agree.
+
+There are two ways to handle an overlap. In
+Sections~\ref{sec:cover} and~\ref{sec:slices} we merge intersecting
+balls, using separation within each chart to bound the number of
+initial balls in any final ball. This gives the specific family of
+Proposition~\ref{prop:slices} and Corollary~\ref{cor:dilation}.
+Mergers add radii, and a common dilation preserves their ratios.
+
+For unit balls we change the construction at the level of the
+potential. Section~\ref{sec:unit} exhibits
+two distinct centers that nearly coincide in adjacent charts. We
+move the exceptional patches themselves by choosing the phases of
+the periodic potentials before forming the sum. A determinant
+identity separates the constant translation between two frames from
+its variation across a chart. This makes it possible to keep every
+initial ball at the same radius. The argument uses the maximum test
+and the potential of Sections~\ref{sec:test}--\ref{sec:perturb}
+without any merging.
+
+\section{A boundary maximum test}\label{sec:test}
+
+Use the real Euclidean structure of \(\C^2\) and put \(Jz=iz\).
+For a real unit vector \(v\) let \(H_v=\{v,Jv\}^{\perp}\).
+This is a complex line. For a real symmetric form \(A\), set
+\[
+ \tang{v} A=A[e,e]+A[Je,Je]\qquad(e\in H_v,\ |e|=1).
+\]
+All derivatives below are real unless a complex differential is
+specified. Norms of bilinear forms are operator norms.
+
+\begin{lemma}\label{lem:max}
+Let \(X=\{\rho\le 0\}\subset\C^2\) be nonempty and compact, with
+\(\rho\) of class \(C^2\) and \(\nabla\rho\ne 0\) on \(\{\rho=0\}\).
+Put \(\nu=\nabla\rho/|\nabla\rho|\) there. If a compact set \(K\)
+contains every point of \(\partial X\) at which
+\(\tang{\nu} D^2\rho\ge 0\), then \(X\subset\widehat K\).
+\end{lemma}
+
+\begin{proof}
+For a polynomial \(p\) and \(\epsilon>0\) maximize
+\(u(z)=|p(z)|^2+\epsilon|z|^2\) on \(X\). For every real unit vector
+\(e\), restriction to \(z+\zeta e\), \(\zeta\in\C\), gives
+\begin{equation}\label{eq:strict}
+ D^2u[e,e]+D^2u[Je,Je]
+       =4\bigl(|dp_z(e)|^2+\epsilon\bigr)>0 .
+\end{equation}
+Indeed, the quadratic term of \(p(z+\zeta e)\) contributes opposite
+terms to the two second derivatives of \(|p|^2\).
+Consequently a maximum must lie on the boundary.
+
+At such a maximum the tangential derivatives vanish, so
+\(\nabla u=\lambda\nabla\rho\). The derivative in the inward direction
+\(-\nu\) is nonpositive, giving \(\lambda\ge0\).
+For any tangent vector \(\xi\), choose a \(C^2\) curve \(\gamma\)
+in the regular level set with this initial velocity at the maximum.
+Differentiating \(\rho\circ\gamma=0\) twice gives
+\[
+ 0\ge (u\circ\gamma)''(0)
+   =D^2u[\xi,\xi]-\lambda D^2\rho[\xi,\xi].
+\]
+Adding for \(e,Je\in H_\nu\) and using \eqref{eq:strict} yields
+\(0<\tang{\nu}D^2u\le\lambda\tang{\nu}D^2\rho\).
+Thus the maximum lies in \(K\), and for \(x\in X\)
+\[
+ |p(x)|^2\le\max_K |p|^2+\epsilon\max_{z\in K}|z|^2 .
+\]
+Letting \(\epsilon\) tend to zero proves the assertion.
+\end{proof}
+
+The covering set \(K\) may extend outside \(X\). This freedom lets
+us place the centers of the initial balls on the unperturbed sphere.
+
+\section{A periodic potential with isolated exceptions}\label{sec:periodic}
+
+For \(u=(x,y,t)\in\R^3\) write \(\hor=\partial_x^2+\partial_y^2\).
+We first build a nonnegative periodic function \(F\) of horizontal
+mean one at each height. We can then solve \(\hor\Phi=1-F\) by
+a finite Fourier sum. Fix
+\begin{equation}\label{eq:fourier}
+ \tau=2^{-26},\qquad d=2^{60},\qquad L=2d,\qquad B=2^{448}.
+\end{equation}
+The Fourier cutoff \(d\) is smaller than \(L\). This will exclude
+all nonconstant modes with zero horizontal frequency.
+
+\begin{lemma}\label{lem:periodic}
+The lattice
+\[
+ Q=\{(k,\ell,j+k/L):k,\ell,j\in\Z\}
+\]
+has minimum separation one. There is a real \(Q\)-periodic
+trigonometric polynomial \(\Phi\) with
+\begin{align}
+ \max\{|\Phi|,|D\Phi|,\|D^2\Phi\|\}&\le B ,
+       \label{eq:multipliers}\\
+ \hor\Phi(u)&\ge\half
+       \quad\text{if }\dist(u,Q)>3\tau . \label{eq:positive}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The first two coordinates of a lattice difference are integers.
+If both vanish, the last coordinate is an integer as well. This
+proves the separation assertion, with equality on a vertical pair.
+
+Take the one-periodic function of mean one
+\[
+ g(v)=\frac{4^d}{\binom{2d}{d}}\cos^{2d}(\pi v)
+     =\sum_{a=-d}^{d} c_a e^{2\pi iav},
+ \qquad c_a=\frac{\binom{2d}{d+a}}{\binom{2d}{d}} .
+\]
+The expansion follows from the binomial theorem. In particular
+\(0<c_a\le c_0=1\), \(c_{-a}=c_a\), and \(g(0)\le2d+1\).
+The product \(g(x)g(y)g(t)\) is concentrated near \(\Z^3\), but its
+horizontal mean is \(g(t)\). For example, at \(t=1/2\) it vanishes
+identically. We use the shear in Figure~\ref{fig:shear} and set
+\begin{equation}\label{eq:shear}
+ F(x,y,t)=g(x)g(y)g(t-x/L).
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=1.48cm,font=\footnotesize]
+ \foreach \shift in {0,10.7}{
+  \begin{scope}[xshift=\shift*0.62cm]
+   \draw[black!50,thin] (0,0) rectangle (8,1);
+   \draw[densely dashed,black!60] (0,0.5)--(8,0.5);
+   \node[left] at (0,1) {\(1\)};
+   \node[left] at (0,.5) {\(\tfrac12\)};
+   \node[left] at (0,0) {\(0\)};
+   \node[below] at (0,-.02) {\(0\)};
+   \node[below] at (8,-.02) {\(L\)};
+   \node[above] at (0,1.02) {\(t\)};
+   \node[right] at (8.06,0) {\(x\)};
+  \end{scope}
+ }
+ \foreach \k in {0,...,8}{
+  \fill (\k,0) circle (1.65pt);
+  \fill (\k,1) circle (1.65pt);
+  \fill ({10.7+\k},{\k/8}) circle (1.65pt);
+ }
+ \fill (10.7,1) circle (1.65pt);
+ \fill (18.7,0) circle (1.65pt);
+ \node at (4,1.22) {\(\Z^3\)};
+ \node at (14.7,1.22) {\(Q\)};
+\end{tikzpicture}
+\caption{Lattice points in the plane \(y=0\), drawn with \(L=8\).
+The shear places successive columns at different heights modulo one.
+The dashed lines mark \(t=1/2\).}\label{fig:shear}
+\end{figure}
+
+The transformation \((x,y,t)\mapsto(x,y,t-x/L)\) sends \(Q\)
+onto \(\Z^3\). In the expansion of \eqref{eq:shear}, each triple
+\((a,b,c)\in\{-d,\ldots,d\}^3\) has frequency
+\(\xi=(a-c/L,b,c)\). Its horizontal part \(\xi_H\) satisfies
+\begin{equation}\label{eq:gap}
+ L^2|\xi_H|^2=(La-c)^2+(Lb)^2 .
+\end{equation}
+The right side is an integer. If it vanishes, then \(b=0\) and
+\(La=c\), whence \(a=c=0\) because \(|c|\le d<L\).
+Horizontal averaging over \([0,L]\times[0,1]\) thus leaves just
+the constant coefficient \(c_0^3=1\), for every fixed \(t\).
+
+For nonzero triples, \eqref{eq:gap} gives
+\(|\xi_H|^2\ge L^{-2}\). Define
+\[
+ \Phi(u)=
+ \sum_{\substack{|a|,|b|,|c|\le d\\(a,b,c)\ne(0,0,0)}}
+ \frac{c_a c_b c_c}{4\pi^2|\xi_H|^2}
+ e^{2\pi i\,\xi\cdot u}.
+\]
+Opposite triples give conjugate terms. The sum is real and
+\(Q\)-periodic, and applying \(\hor\) gives precisely \(1-F\).
+Since \(|\xi|\le4d\), the derivative of order \(j=0,1,2\) of each
+summand has norm at most \((2\pi)^{j-2}L^2(4d)^j\).
+For \(j=2\) this uses \(\|\xi\xi^{T}\|=|\xi|^2\). Thus all three
+norms in \eqref{eq:multipliers} are bounded by
+\[
+ (2d+1)^3 L^2(4d)^2<2^{432}<B .
+\]
+
+It remains to localize the set where \(F\) can exceed \(1/2\).
+If \(x,y,t-x/L\) are within \(\tau\) of integers \(k,\ell,j\),
+respectively, then
+\[
+ |u-(k,\ell,j+k/L)|^2
+ \le \bigl(2+(1+1/L)^2\bigr)\tau^2 < (3\tau)^2 .
+\]
+Hence for \(\dist(u,Q)>3\tau\) at least one of the three arguments
+of \(g\) has distance \(r>\tau\) from \(\Z\). Since
+\(\sin(\pi r)\ge 2r\) on \([0,1/2]\), the corresponding squared
+cosine is at most \(1-4\tau^2\).
+
+Set \(m=(4\tau^2)^{-1}=2^{50}\), so \(d=1024m\).
+Bernoulli's inequality gives
+\((1-1/m)^m\le(1+1/m)^{-m}\le1/2\). Consequently
+\[
+ 0\le F(u)\le(2d+1)^3(1-4\tau^2)^d
+      \le (2d+1)^3\,2^{-1024}<\half .
+\]
+This proves \eqref{eq:positive}.
+\end{proof}
+
+\section{Perturbing the sphere}\label{sec:perturb}
+
+We use two length scales. On a chart of size \(\delta\) we keep
+the tangent frame fixed. Within that chart the lattice spacing is
+\(s\). Small \(\delta B\) controls the error in the frame, and
+small \(s/\delta\) controls the terms from differentiating the
+cutoffs. We take
+\begin{equation}\label{eq:scales}
+ \delta=2^{-480},\qquad s=2^{-1024},\qquad
+ M=2^{20},\qquad A_0=64 .
+\end{equation}
+Here \(M\) bounds two local counts, one for the cutoffs and one for
+the merging of balls. The amplitude \(A_0\) is chosen to overcome
+the tangential trace \(4\) of \(|z|^2\).
+
+\heading{The charts}
+Use the finite set of indices
+\[
+ W=\{w\in\delta\Z^4:\bigl||w|-1\bigr|\le2\delta\}.
+\]
+For \(w\in W\) put \(a=a_w=w/|w|\) and, in complex coordinates, set
+\(e=e_w=(-\overline{a_2},\overline{a_1})\). The vectors
+\(e,Je,Ja,a\) are real orthonormal, since \(e\) is Hermitian
+orthogonal to \(a\) and has norm one. Write
+\[
+ P_wz=\bigl(\ip{z}{e},\ip{z}{Je},\ip{z}{Ja}\bigr).
+\]
+Thus \(P_w^*P_w\) is the real orthogonal projection onto \(a^\perp\).
+The first two coordinates of \(P_w\) identify \(H_a\) with the
+horizontal plane of Lemma~\ref{lem:periodic}.
+
+With \(b_+=\max\{b,0\}\) define
+\[
+ \chi_w(z)=\left(1-\frac{|z-w|^2}{16\delta^2}\right)_+^3 .
+\]
+These \(C^2\) cutoffs vanish outside \(|z-w|\le4\delta\) and satisfy
+\begin{equation}\label{eq:cutoff}
+ 0\le\chi_w\le1,\qquad |D\chi_w|\le2/\delta,\qquad
+ \|D^2\chi_w\|\le2/\delta^2 .
+\end{equation}
+Indeed, for \(b=1-|v|^2>0\) the gradient and Hessian of \(b^3\)
+are \(-6b^2v\) and \(-6b^2I+24b\,vv^T\). Both tend to zero at
+\(|v|=1\). Their norms are at most \(6\) and \(30\), respectively,
+before scaling by \(4\delta\).
+
+At any \(z\) at most \(9^4<M\) indices satisfy \(|z-w|\le4\delta\),
+by counting the possible multiples of \(\delta\) in each coordinate.
+If \(\bigl||z|-1\bigr|\le\delta\), rounding each coordinate of \(z\)
+to a nearest multiple of \(\delta\) gives \(|z-w|\le\delta\), hence
+\(w\in W\). This single index gives
+\begin{equation}\label{eq:sum}
+ \sum_{w\in W}\chi_w(z)\ge(15/16)^3>27/64
+       \qquad\text{when }\bigl||z|-1\bigr|\le\delta .
+\end{equation}
+
+\heading{The defining function}
+Put
+\[
+ \begin{aligned}
+ h(z)&=A_0s^2\sum_{w\in W}\chi_w(z)\Phi(P_wz/s),\\
+ \rho(z)&=|z|^2-1-h(z),\qquad X=\{z\in\C^2:\rho(z)\le0\}.
+ \end{aligned}
+\]
+Call \(w\) active at \(z\) if \(\chi_w(z)>0\). The only part of the
+level set we shall need to cover is
+\begin{equation}\label{eq:patches}
+ \Sigma=\{z:\rho(z)=0,\ \dist(P_wz/s,Q)\le3\tau
+                    \text{ for some active }w\}.
+\end{equation}
+
+\begin{proposition}\label{prop:boundary}
+The set \(X\) is compact and contains \(\ball_2(0,\half)\).
+Its boundary is the regular level set \(\{\rho=0\}\), and
+\(\tang{\nu}D^2\rho<0\) on \(\partial X\setminus\Sigma\).
+In particular \(X\subset\widehat K\) for every compact
+\(K\subset\C^2\) containing \(\Sigma\).
+\end{proposition}
+
+\begin{proof}
+Let \(U=A_0MB=2^{474}\). By \eqref{eq:multipliers} and
+\eqref{eq:cutoff}, counting the cutoffs at each point gives
+\begin{equation}\label{eq:first}
+ |h|\le Us^2\le\tau s,\qquad
+ |Dh|\le U(s+2s^2/\delta)\le\delta .
+\end{equation}
+For the Hessian, separate the terms with both derivatives on the
+oscillation. With \(u_w=P_wz/s\) write
+\begin{equation}\label{eq:hessian}
+ D^2h=A_0\sum_w\chi_w A_w+E,\qquad
+ A_w=P_w^*D^2\Phi(u_w)P_w,\quad \|A_w\|\le B .
+\end{equation}
+Since \(P_w\) is fixed within each summand, setting
+\(G_w=P_w^*\nabla\Phi(u_w)\) gives
+\[
+ E=A_0\sum_w\bigl[
+ s(\nabla\chi_w\otimes G_w+G_w\otimes\nabla\chi_w)
+       +s^2\Phi(u_w)D^2\chi_w\bigr] .
+\]
+In particular
+\begin{equation}\label{eq:error}
+ \|E\|\le U(4s/\delta+2s^2/\delta^2)<1 ,
+\end{equation}
+since \(s/\delta=2^{-544}\). This accounts for both mixed terms.
+
+By \eqref{eq:first}, \(X\) is closed and bounded, and \(\rho<0\)
+on \(\ball_2(0,\half)\). At a zero of \(\rho\),
+\begin{equation}\label{eq:height}
+ \bigl||z|-1\bigr|\le\bigl||z|^2-1\bigr|=|h(z)|\le\tau s<\delta .
+\end{equation}
+Throughout the shell \(\bigl||z|-1\bigr|\le\delta\) the outward
+radial derivative is bounded below by \(2-3\delta>0\).
+Thus the zero level is regular and each ray from the origin meets
+it exactly once.
+
+To compare the tangent planes, put \(v=z-\nabla h/2\) at a boundary
+point. The outward unit normal is \(\nu=v/|v|\), so
+\[
+ |\nu-z|\le\bigl||v|-1\bigr|+\half|Dh|
+          \le\bigl||z|-1\bigr|+|Dh|\le2\delta .
+\]
+For every active \(w\) at this point we have
+\begin{equation}\label{eq:frame}
+ |z-a_w|\le |z-w|+|w-a_w|\le6\delta,\qquad
+ |\nu-a_w|\le8\delta .
+\end{equation}
+
+Now fix \(z\in\partial X\setminus\Sigma\). For each active \(w\),
+the definition of \(P_w\) and \eqref{eq:positive} give
+\[
+ \tang{a_w} A_w=\hor\Phi(u_w)\ge\half .
+\]
+For unit vectors \(v,v'\) and a symmetric form \(A\) we have
+\[
+ |\tang{v}A-\tang{v'}A|\le4\|A\|\,|v-v'|.
+\]
+Indeed, subtract \(A[v,v]+A[Jv,Jv]\) from the full trace to obtain
+\(\tang{v}A\). The first of these terms changes by
+\(A[v-v',v+v']\), and the second has the same bound. By
+\eqref{eq:frame}, in each active chart we obtain
+\[
+ \tang{\nu} A_w\ge \half-32\delta B=\half-2^{-27}>0 .
+\]
+We may therefore use the lower bound \eqref{eq:sum} on the sum of
+the nonnegative weights. Since the real dimension of \(H_\nu\) is
+two, \eqref{eq:hessian} and \eqref{eq:error} yield
+\begin{equation}\label{eq:trace}
+ \begin{aligned}
+ \tang{\nu} D^2\rho
+ &\le 4-A_0\sum_w\chi_w(\half-32\delta B)+2\|E\|\\
+ &\le 4-27(\half-2^{-27})+2
+       =-\frac{15}{2}+\frac{27}{2^{27}}<0 .
+ \end{aligned}
+\end{equation}
+The last assertion follows from Lemma~\ref{lem:max}.
+\end{proof}
+
+\section{A disjoint cover of the exceptional patches}\label{sec:cover}
+
+The points of \(\Sigma\) are specified in three projected coordinates.
+We first recover the fourth coordinate to accuracy \(2\tau s\).
+We then replace the resulting cover by disjoint balls. The difficulty
+in the second step is that replacing two intersecting balls by one
+larger ball can create new intersections.
+
+\heading{Lifting the lattice points}
+For every \(w\in W\) and \(q\in Q\) with \(|sq|\le7\delta\) take the
+closed ball of radius \(R=8\tau s\) about
+\begin{equation}\label{eq:center}
+ b_{w,q}=P_w^*(sq)+\sqrt{1-|sq|^2}\,a_w .
+\end{equation}
+This gives a finite indexed family, since \(W\) is finite and \(Q\)
+is discrete and closed. Each center has norm one, with \(P_w b_{w,q}=sq\).
+Consequently two different indices in the same chart have centers
+at distance at least \(s\). Centers from different charts may coincide.
+
+Since \(1-\sqrt{1-u}\le u\) for \(0\le u\le1\), the centers satisfy
+\begin{equation}\label{eq:near}
+ |b_{w,q}-a_w|\le7\delta+49\delta^2\le8\delta,\qquad
+ |b_{w,q}-w|\le10\delta .
+\end{equation}
+
+\begin{lemma}\label{lem:cover}
+Every \(z\in\Sigma\) satisfies \(|z-b_{w,q}|<5\tau s\) for some
+index \((w,q)\) of the family.
+\end{lemma}
+
+\begin{proof}
+Choose an active \(w\) and a nearest \(q\in Q\) as in
+\eqref{eq:patches}, so \(|P_wz-sq|\le3\tau s\). By
+\eqref{eq:frame}, \(|P_wz|\le|z-a_w|\le6\delta\). Thus
+\(|sq|\le6\delta+3\tau s\le7\delta\), as required in
+\eqref{eq:center}.
+
+Write \(\alpha=\ip{z}{a_w}\) and \(\beta=\sqrt{1-|sq|^2}\).
+The estimate \(|z-a_w|\le6\delta\) gives \(\alpha\ge1-6\delta\),
+and \(\beta\ge1-49\delta^2\). In particular \(\alpha+\beta>1\).
+For the missing coordinate, the height bound \eqref{eq:height} gives
+\begin{align*}
+ |\alpha-\beta|
+ &=\frac{\bigl||z|^2-1-|P_wz|^2+|sq|^2\bigr|}{\alpha+\beta}\\
+ &\le \bigl||z|^2-1\bigr|+(|P_wz|+|sq|)\,|P_wz-sq|\\
+ &\le (1+39\delta)\tau s<2\tau s .
+\end{align*}
+Hence \(|z-b_{w,q}|\le|P_wz-sq|+|\alpha-\beta|<5\tau s\).
+\end{proof}
+
+\heading{Merging intersecting balls}
+Whenever two current closed balls intersect, including a tangency,
+replace them by the closed ball of center \(b\) and radius \(r\) given by
+\begin{equation}\label{eq:merge}
+ b=\frac{r_1 b_1+r_2 b_2}{r_1+r_2},\qquad r=r_1+r_2 ,
+\end{equation}
+where \(b_i,r_i\) are their centers and radii. The displacement
+from \(b_1\) is \(r_2|b_1-b_2|/(r_1+r_2)\le r_2\), and similarly
+for \(b_2\). Thus
+\begin{equation}\label{eq:containment}
+ |b-b_1|+r_1\le r,\qquad |b-b_2|+r_2\le r .
+\end{equation}
+The new ball contains both old balls in full. The number of balls
+drops at each step, so the procedure ends with pairwise disjoint
+closed balls.
+
+Assign to each initial ball its index \((w,q)\), keeping distinct
+indices even at a repeated center. A replacement takes the union
+of the two sets of indices. At every stage these sets partition
+the initial indices, and a ball assigned \(m\) indices has radius
+\(mR\). It contains all \(m\) corresponding initial centers.
+
+\Needspace{9\baselineskip}
+\begin{lemma}\label{lem:merge}
+At every stage each ball is assigned at most \(M\) indices,
+regardless of the order of the replacements.
+\end{lemma}
+
+\begin{proof}
+Consider the first replacement that would produce a ball with
+more than \(M\) indices. Its two predecessors have at most \(M\)
+indices each. Thus the newly formed ball has diameter at most
+\begin{equation}\label{eq:diameter}
+ 4MR=32M\tau s=s/2<s .
+\end{equation}
+No two of its assigned indices can come from one chart, by the
+separation of the projected lattice points.
+
+Fix one of the assigned initial centers \(b_0\). For every other
+assigned center \(b_{w,q}\), and also for \(b_0\) itself,
+\eqref{eq:near} gives
+\[
+ |w-b_0|\le|w-b_{w,q}|+|b_{w,q}-b_0|
+       \le10\delta+s/2\le11\delta .
+\]
+Each coordinate of \(w\) belongs to an interval of length
+\(22\delta\), containing at most \(23\) multiples of \(\delta\).
+There are at most \(23^4=279841<M\) such charts. As each contributes
+at most one index, this contradicts the choice of the replacement.
+\end{proof}
+
+\heading{The union in two dimensions}
+Write \(K_2\) for the final union. By Lemma~\ref{lem:merge},
+each final radius is at most \(MR=s/8\). Each ball contains a point
+of the unit sphere and has diameter at most \(s/4\), so
+\[
+ \dist(0,K_2)\ge1-s/4>\half .
+\]
+Lemma~\ref{lem:cover} and \eqref{eq:containment} imply
+\(\Sigma\subset K_2\). Proposition~\ref{prop:boundary} now gives
+\begin{equation}\label{eq:two}
+ \ball_2(0,\half)\subset X\subset\widehat{K_2} .
+\end{equation}
+This proves Theorem~\ref{thm:main} in \(\C^2\).
+
+\section{The additional coordinates}\label{sec:slices}
+
+Let \(n>2\). Append \(n-2\) zero complex coordinates to every
+final center and use the same radii for closed Euclidean balls in
+\(\C^n\). Denote their union by \(K_n\). The distances between centers
+and the distances of centers from the origin are unchanged, so
+strict separation persists and \(\dist(0,K_n)\ge1-s/4\).
+The margin in Lemma~\ref{lem:cover} supplies a lower bound on the
+thickness of the hull in the additional coordinates. The two length
+scales in the next estimate are \(\tau s=2^{-1050}\) and
+\(s/8=2^{-1027}\).
+
+\begin{proposition}\label{prop:slices}
+Writing \(\C^n=\C^2\times\C^{n-2}\) with coordinates \((z,y)\),
+we have
+\begin{equation}\label{eq:product}
+ \ball_2(0,\half)\times\ball_{n-2}(0,\tau s)
+       \subset\widehat{K_n}\subset\{(z,y):|y|\le s/8\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix \(y\) with \(|y|\le\tau s\). For every \(z\in\Sigma\),
+Lemma~\ref{lem:cover} gives an index \((w,q)\) with
+\[
+ |(z,y)-(b_{w,q},0)|\le|z-b_{w,q}|+|y|<6\tau s<R .
+\]
+The entire initial \(n\)-dimensional ball about \((b_{w,q},0)\)
+is contained in its final ball. Indeed, the displacement inequalities
+\eqref{eq:containment} hold at every step after appending the zero
+coordinates. Hence the compact slice
+\(K_n(y)=\{z:(z,y)\in K_n\}\) contains \(\Sigma\).
+
+Apply Proposition~\ref{prop:boundary} to this slice. For every
+polynomial \(p\) in \(n\) variables, \(p(\,\cdot\,,y)\) is a polynomial
+in two variables, so for every \(x\in X\)
+\[
+ |p(x,y)|\le\max_{z\in K_n(y)}|p(z,y)|\le\max_{K_n}|p|.
+\]
+This proves the first inclusion. For the second, every unit
+\(v\in\C^{n-2}\) defines a polynomial
+\(p_v(z,y)=\sum_j\overline{v_j}y_j\). Its modulus is at most \(s/8\)
+on \(K_n\) by the radius bound, hence also on \(\widehat{K_n}\).
+Taking the supremum over \(v\) gives \(|y|\le s/8\).
+\end{proof}
+
+In particular, \(p(z,y)=y_1\) separates the point with \(z=0\) and
+\(y=(1/4,0,\ldots,0)\) from \(K_n\). The unscaled union therefore
+cannot give the radius in Theorem~\ref{thm:main} when \(n>2\).
+
+\Needspace{16\baselineskip}
+\begin{corollary}[Dilation]\label{cor:dilation}
+For \(n>2\), the hull of this particular union lies in the slab
+\(\{|y|\le s/8\}\), by testing linear functionals of the last \(n-2\)
+coordinates. Since it contains the closed ball of radius \(\tau s\)
+about the origin, dilating all centers and radii by \(1/(2\tau s)\)
+gives a union disjoint from the closed half-ball whose polynomial
+hull contains that half-ball.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:two} and \eqref{eq:product},
+\(\ball_n(0,\tau s)\subset\widehat{K_n}\) for every \(n\ge2\).
+Substitution \(p\mapsto p(D\,\cdot)\) is invertible on polynomials.
+Thus, in every such dimension,
+\[
+ \begin{gathered}
+ D=\frac{1}{2\tau s}=2^{1049},\qquad \widehat{D K_n}=D\widehat{K_n},\\[2pt]
+ \ball_n(0,\half)=D\ball_n(0,\tau s)\subset\widehat{D K_n},\\[2pt]
+ \dist(0,D K_n)=D\dist(0,K_n)\ge D(1-s/4)>\half .
+ \end{gathered}
+\]
+All pairwise gaps are multiplied by \(D\). This completes the proof
+of Theorem~\ref{thm:main}.
+\end{proof}
+
+\heading{Specifying the family}
+The centers and radii can be specified without evaluating \(\Phi\)
+or locating any point of \(\Sigma\). Form the list of pairs
+\((w,q)\in W\times Q\) with \(|sq|\le7\delta\), use
+\eqref{eq:center}, then apply \eqref{eq:merge}. For a deterministic
+choice, order the initial indices lexicographically by
+\((w/\delta,k,\ell,j)\), keep each set of assigned indices sorted,
+and always merge the first intersecting pair in lexicographic order.
+The real coordinates of the centers are algebraic, since the frames
+and lifts use only arithmetic operations and positive square roots
+starting from rational data. The radii are rational. Comparison of
+squared distances with squared sums of radii therefore decides every
+intersection, including equality.
+
+\section{Unit balls and the choice of scale}\label{sec:unit}
+
+For a finite list \(c=(c_i)\) in \(\C^2\) let
+\[
+ K_n(c)=\bigcup_i\ball_n((c_i,0),1),\qquad n\ge2 .
+\]
+We omit the zero coordinates, and any factor indexed by \(n-2\),
+when \(n=2\). We use the real coordinate order
+\((\Re z_1,\Im z_1,\Re z_2,\Im z_2)\) on \(\C^2\).
+
+\begin{theorem}[Arbitrary separation]\label{thm:separated}
+For every \(\Lambda>0\) there is a nonempty finite list \(c\) such that
+\[
+ |c_i-c_j|>\max\{\Lambda,2\}\quad(i\ne j),\qquad
+ \ball_n(0,\half)\subset\widehat{K_n(c)}\setminus K_n(c)
+ \quad(n\ge2).
+\]
+One may require that all \(c_i\) lie on a single sphere centered at
+the origin. Alternatively, one may require \(c_i\in(\tfrac18\Z)^4\).
+\end{theorem}
+
+The sphere and the number of centers may vary with \(\Lambda\).
+To prescribe a multiple of the sum of two radii as the separation,
+take \(\Lambda\) twice that multiple. To prescribe a gap between
+the balls, add two to the required gap.
+
+\begin{theorem}[Explicit unit balls]\label{thm:explicit}
+There are two finite lists with the same explicit index set.
+In the first, \(|c_i|=2^{1559}\). In the second,
+\(c_i\in(\tfrac18\Z)^4\) and \(\bigl||c_i|-2^{1559}\bigr|<1/4\).
+For either list,
+\(|c_i-c_j|>128\) whenever \(i\ne j\), and for every \(n\ge2\),
+\begin{equation}\label{eq:unitproduct}
+ \ball_2(0,2^{1558})\times\ball_{n-2}(0,\half)
+       \subset \widehat{K_n(c)}\setminus K_n(c).
+\end{equation}
+For the spherical list \(\dist(0,K_n(c))=2^{1559}-1\).
+\end{theorem}
+
+The product in \eqref{eq:unitproduct} contains a full
+\(n\)-dimensional complex ball of radius \(1/2\). For \(n>2\)
+the distinction between the two radii matters. The linear tests
+of Proposition~\ref{prop:slices} give \(|y|\le1\) throughout
+\(\widehat{K_n(c)}\).
+
+\heading{Why the number of balls must vary}
+For \(N\ge2\) unit balls, minimum center distance greater than
+\(2(N-1)\) implies polynomial convexity. Indeed, project the
+centers onto the real direction of a farthest pair. The span of
+the projections exceeds \(2(N-1)\), so some consecutive gap exceeds
+two. This projection is the real part of a complex linear functional
+of norm one. Its images of the two groups of balls lie in strictly
+separated half-planes, as do their planar polynomial hulls. Each
+group is polynomially convex by induction, starting with one ball.
+The two-set separation lemma \cite[Lemma~1.1]{BF} now gives polynomial
+convexity of their union. Thus Theorem~\ref{thm:separated} concerns
+bounds independent of \(N\).
+
+\heading{A collision in adjacent charts}
+We first explain why dropping the merger step does not suffice.
+Keep \(\tau,d,L,B\) from \eqref{eq:fourier} and \(A_0,M\) from
+\eqref{eq:scales}. For the unit-ball construction replace the
+length scales by
+\begin{equation}\label{eq:unitscales}
+ \delta=2^{-1024},\qquad s=2^{-1536},\qquad R=8\tau s=2^{-1559}.
+\end{equation}
+Rebuild \(W,a_w,e_w,P_w,\chi_w\) as in
+Section~\ref{sec:perturb} with this \(\delta\). We work at radius
+\(R\) until the final dilation by \(1/R\).
+
+Consider \(w=(1,0)\) and \(v=(1,\delta)\) in complex coordinates.
+Both lie in \(W\). In the unshifted list \eqref{eq:center}, take
+the zero triple at \(w\) and take
+\[
+ (k,\ell,j)=(-\delta/s,0,\delta/(sL))
+\]
+at \(v\). These are integers since \(L\) divides \(\delta/s\).
+The sheared height is zero and \(|sq|=\delta\) at \(v\).
+The two centers are
+\[
+ (1,0),\qquad
+ \frac{\bigl(\sqrt{1-\delta^2}+\delta^2,\,
+             \delta(\sqrt{1-\delta^2}-1)\bigr)}
+      {\sqrt{1+\delta^2}} .
+\]
+Write \((x,y)\) for the second center. It has norm one,
+\(x>0\) and \(0<|y|\le\delta^3\). The squared distance is
+\(2(1-x)\le2|y|^2\le2\delta^6<4R^2\). These two distinct balls
+intersect even after repeated centers have been removed.
+The same calculation holds at the scales of \eqref{eq:scales}.
+
+Why change both length scales? The projections of two nearby
+charts differ by \(O(\delta)\) in operator norm. Across a set of
+diameter \(O(\delta)\) their difference therefore varies by only
+\(O(\delta^2)\). At the scales of \eqref{eq:scales},
+\(\delta^2/s=2^{64}\). We now have
+\begin{equation}\label{eq:tworatios}
+ \frac{\delta^2}{s}=\frac{s}{\delta}=2^{-512}.
+\end{equation}
+The first ratio controls the error in units of the lattice spacing.
+The second controls the derivatives of the cutoffs in the sum defining
+the deformation.
+
+\heading{Translated lattices}
+For \(u,z\in\C^2\) put
+\[
+ [u,z]=u_1z_2-u_2z_1,\qquad e(u)=(-\overline{u_2},\overline{u_1}).
+\]
+This complex bilinear determinant satisfies \(|[u,z]|\le |u||z|\).
+Identify the first two real coordinates of \(P_w z\) with one
+complex coordinate. Then
+\[
+ \ip{z}{e_w}+i\ip{z}{Je_w}=[a_w,z],\qquad
+ P_w^*(u_H,t)=u_H e_w+tJa_w .
+\]
+Choose a horizontal phase \(\theta_w\in[0,1)+i[0,1)\) for each
+chart, as specified in Section~\ref{sec:phases}. Put
+\(\vartheta_w=(\Re\theta_w,\Im\theta_w,0)\).
+The points of \(Q+\vartheta_w\) have the form
+\begin{equation}\label{eq:shifted}
+ q=(q_H,q_t),\qquad q_H=k+i\ell+\theta_w,\qquad
+ q_t=j+k/L,\qquad k,\ell,j\in\Z .
+\end{equation}
+The representative of \(\theta_w\) is fixed before we attach the
+height \(j+k/L\). Retain every index with \(|sq|\le7\delta\), and set
+\begin{equation}\label{eq:unitlift}
+ b=b_{w,q}=P_w^*(sq)+\sqrt{1-|sq|^2}\,a_w .
+\end{equation}
+The list is finite. Indeed, writing \(w=\delta m\),
+\(Z=1/\delta\) and \(P=\delta/s\), we have
+\[
+ |m_h|\le Z+2,\quad |k|,|\ell|\le7P+1,\quad
+ |j|\le7P+(7P+1)/L.
+\]
+The zero triple is retained in every chart, since
+\(s|\theta_w|<2s<7\delta\).
+
+Each lift has norm one and \(P_w b=sq\). Within a chart the
+translation cancels in differences, so distinct triples give
+centers at least \(s\) apart. As in \eqref{eq:near},
+\begin{equation}\label{eq:unitnear}
+ |b-a_w|\le8\delta,\qquad |b-w|\le10\delta,\qquad
+ |[w,b]-sq_H|\le14\delta^2 .
+\end{equation}
+The last bound follows from \([w,b]=|w|sq_H\) and
+\(\bigl||w|-1\bigr|\le2\delta\).
+
+\section{Separating the lifted centers}\label{sec:phases}
+
+The two horizontal coordinates of a lift give a convenient way to
+compare it with lifts in neighboring charts. In one block of charts
+we express all horizontal coordinates relative to a common anchor.
+The phases will cancel the chart-dependent translations to that
+anchor. Between two blocks there is then just one translation to
+avoid, irrespective of how many charts and heights occur.
+
+\heading{One phase per chart}
+Write \(m=32p+r\) coordinatewise, with \(p\in\Z^4\) and
+\(0\le r_h<32\), also for negative entries of \(m\).
+Use the anchor \(X_p=32\delta p\) and put
+\[
+ H=32^2=1024,\qquad T=16,\qquad
+ \lambda(r)=\frac{r_1+32r_2+i(r_3+32r_4)}{H}.
+\]
+The two pairs of base-\(32\) digits give each class of
+\(H^{-1}\Z[i]/\Z[i]\) exactly once. We choose one offset
+\(\beta_p\) per block from the grid
+\[
+ \mathcal G=\{(u+iv)/(HT):u,v\in\Z,\ 0\le u,v<T\}.
+\]
+For \(w=\delta m\) define
+\begin{equation}\label{eq:phase}
+ \theta_w=\bigl([w,X_p]/s+\lambda(r)+\beta_p\bigr)\bmod\Z[i] .
+\end{equation}
+Reduce both coordinates into \([0,1)\). Here and below we use
+the real coordinate order of Section~\ref{sec:unit} to read a
+four-vector as a complex two-vector.
+
+\heading{Choosing the offsets}
+Two distinct blocks are neighbors if their indices differ by at
+most one in each coordinate. Color each \(p\) by its four parities
+in lexicographic order. Neighbors have distinct colors. We assign
+offsets in increasing color order, including for blocks containing
+no chart of \(W\). For each earlier neighbor \(p'\) of \(p\),
+forbid the grid point nearest to
+\[
+ \beta_{p'}+[X_p,X_{p'}]/s\quad\text{modulo }H^{-1}\Z[i].
+\]
+Specifically, multiply the two coordinates by \(HT\), round each
+by \(x\mapsto\lfloor x+1/2\rfloor\) and reduce modulo \(T\).
+Use the lexicographically first pair \((u,v)\) still available.
+There are at most \(3^4-1=80\) forbidden pairs among \(T^2=256\).
+
+For \(z\in\C\) write \(\|z\|_H=\dist(z,H^{-1}\Z[i])\).
+Any grid point at distance strictly less than \(1/(2HT)\) from
+the target on this torus would be the unique nearest point.
+Hence for every neighboring pair,
+\begin{equation}\label{eq:offset}
+ \|\beta_p-\beta_{p'}-[X_p,X_{p'}]/s\|_H\ge\frac1{2HT}.
+\end{equation}
+Equality is allowed at a tie. Reversing the order negates the
+difference by antisymmetry, so the bound holds in both orders.
+
+Induction over the sixteen colors defines every offset. To evaluate
+one of them, one follows at most fifteen successive steps to earlier
+neighbors. At the scales of \eqref{eq:unitscales}, \(P=2^{512}\)
+and
+\[
+ [X_p,X_{p'}]/s=H[p,p']/P,\qquad [w,X_p]/s=[m,32p]/P .
+\]
+Since \(HT\) divides \(P\), all phase coordinates are multiples
+of \(1/P\). Both the offset rule and the index tests use only
+rational arithmetic.
+
+\Needspace{7\baselineskip}
+\begin{lemma}[Separation]\label{lem:spacing}
+At the scales of \eqref{eq:unitscales}, any two different retained
+indices give lifts at distance greater than \(192R\).
+\end{lemma}
+
+\begin{proof}
+Let \(b,b'\) be lifts in charts \(w,v\). In one chart the lower
+bound \(s\) suffices. For \(|w-v|>21\delta\),
+\eqref{eq:unitnear} gives \(|b-b'|>\delta\).
+We compare all remaining pairs, with \(0<|w-v|\le21\delta\).
+
+Their blocks either agree or are neighbors. Indeed, a difference of
+two or more in any block coordinate costs at least \(33\delta\)
+in that chart coordinate. Put \(X=X_p,\ Y=X_{p'}\) for the
+respective anchors. Since each of the four remainders is at most
+\(31\), we have
+\[
+ |w-X|\le62\delta,\quad |b-X|\le72\delta,\quad
+ |X|\le1+64\delta,\quad |X-Y|\le64\delta ,
+\]
+with the analogous bounds at \(v\). To see the effect of the plus
+sign in \eqref{eq:phase}, put
+\[
+ D_w=sq_H-[w,X],\qquad D_v=sq'_H-[v,Y].
+\]
+Bilinearity and \eqref{eq:unitnear} give
+\[
+ \begin{aligned}
+ D_w-[X,b]&=sq_H-[w,b]+[w-X,b-X],\\
+ |D_w-[X,b]|&\le(14+62\cdot72)\delta^2 .
+ \end{aligned}
+\]
+The same calculation applies at \(v\). The remaining translation
+between anchors is isolated by the identity
+\[
+ [X,b]-[Y,b']-[X,Y]=[X,b-b']+[X-Y,b'-Y].
+\]
+Together these estimates yield
+\begin{equation}\label{eq:drift}
+ \begin{aligned}
+ |D_w-D_v-[X,Y]|&\le(1+64\delta)|b-b'|+C\delta^2,\\
+ C&=2(14+62\cdot72)+64\cdot72=13564 .
+ \end{aligned}
+\end{equation}
+
+Within one block, \(X=Y\) and the chart remainders differ.
+By \eqref{eq:phase}, \((D_w-D_v)/s\) equals
+\(\lambda(r)-\lambda(r')\) modulo \(\Z[i]\). Its modulus is
+at least \(1/H\). For two different blocks we have
+\[
+ (D_w-D_v-[X,Y])/s
+ \in \beta_p-\beta_{p'}-[X,Y]/s+H^{-1}\Z[i] .
+\]
+By \eqref{eq:offset} the modulus is at least \(1/(2HT)\).
+In both cases \eqref{eq:drift} now gives
+\begin{equation}\label{eq:spacing}
+ \frac{|b-b'|}{s}\ge
+ \frac{1/(2HT)-C\delta^2/s}{1+64\delta}
+ >\frac{192R}{s}.
+\end{equation}
+Indeed \(1/(2HT)=2^{-15}\), \(C\delta^2/s<2^{-498}\)
+and \(192R/s=3\cdot2^{-17}\). The estimate holds simultaneously
+for all retained heights \(j,j'\).
+\end{proof}
+
+\Needspace{9\baselineskip}
+\section{From translated patches to unit balls}\label{sec:unitcover}
+
+In each chart translate the entire potential \(\Phi\) by
+\(\vartheta_w\). The last factor of \(F\) in \eqref{eq:shear}
+becomes \(g(t-(x-\Re\theta_w)/L)\). The horizontal mean of \(F\)
+is still one at each height, all derivative bounds persist, and
+the exceptional lattice is \(Q+\vartheta_w\). Put
+\begin{equation}\label{eq:shiftedsum}
+ \begin{aligned}
+ u_w(z)&=P_wz/s-\vartheta_w,\qquad
+ h_\theta(z)=A_0s^2\sum_{w\in W}\chi_w(z)\Phi(u_w(z)),\\
+ \rho_\theta(z)&=|z|^2-1-h_\theta(z),\qquad
+ \Omega_\theta=\{\rho_\theta\le0\},\\
+ \Sigma_\theta&=\{z:\rho_\theta(z)=0,\ \dist(u_w(z),Q)\le3\tau
+                           \text{ for some active }w\}.
+ \end{aligned}
+\end{equation}
+Here active again means \(\chi_w(z)>0\).
+
+\begin{lemma}\label{lem:translated}
+If \(E\subset\C^2\) is compact and contains \(\Sigma_\theta\), then
+\(\ball_2(0,\half)\subset\Omega_\theta\subset\widehat E\).
+For each \(z\in\Sigma_\theta\) some retained lift
+\eqref{eq:unitlift} satisfies \(|z-b_{w,q}|<R/2\).
+\end{lemma}
+
+\begin{proof}
+We check the estimates of Proposition~\ref{prop:boundary} with
+the changed parameters. Write \(U=A_0MB=2^{474}\). Since each
+phase is constant in \(z\), the product rule gives
+\[
+ \begin{aligned}
+ |h_\theta|&\le Us^2\le\tau s,\qquad
+ |Dh_\theta|\le U(s+2s^2/\delta)\le\delta,\\
+ D^2h_\theta&=A_0\sum_w\chi_w P_w^*D^2\Phi(u_w)P_w+E_\theta,\\
+ \|E_\theta\|&\le U(4s/\delta+2s^2/\delta^2)<1 .
+ \end{aligned}
+\]
+In the last line the two mixed terms each cost at most
+\(2Us/\delta\), and \(Us/\delta=2^{-38}\). Hence
+\(\Omega_\theta\) is compact and contains the closed half-ball in
+its interior. On the zero level we have
+\(\bigl||z|^2-1\bigr|\le\tau s\) and
+\(|\nabla\rho_\theta|\ge2-3\delta>0\). This level is the boundary.
+The unit normal \(\nu\) satisfies \(|\nu-z|\le2\delta\) as before.
+For each active chart, \(|z-a_w|\le6\delta\) and
+\(|\nu-a_w|\le8\delta\).
+
+Off \(\Sigma_\theta\) on this boundary, each active chart contributes
+a horizontal trace of at least \(1/2\) in its own frame by
+\eqref{eq:positive}. The change to the true tangent costs at most
+\(32\delta B=2^{-571}\). The remaining lower bound is positive,
+so \eqref{eq:sum} and the trace comparison in \eqref{eq:trace} give
+\begin{equation}\label{eq:unittrace}
+ \tang{\nu}D^2\rho_\theta
+ \le 4-27(\half-32\delta B)+2<-7 .
+\end{equation}
+Lemma~\ref{lem:max} proves the hull assertion.
+
+For \(z\in\Sigma_\theta\), choose an active \(w\) and a point
+\(q\in Q+\vartheta_w\) with \(|P_wz-sq|\le3\tau s\). Since
+\(|P_wz|\le6\delta\), we have \(|sq|\le6\delta+3\tau s\le7\delta\).
+For \(\alpha=\ip{z}{a_w}\) and \(\gamma=\sqrt{1-|sq|^2}\),
+\(\alpha+\gamma\ge2-6\delta-49\delta^2>1\).
+Subtracting squared norms as in Lemma~\ref{lem:cover} gives
+\[
+ |\alpha-\gamma|\le\tau s+(6\delta+7\delta)3\tau s
+       =(1+39\delta)\tau s<2\tau s .
+\]
+The two errors are orthogonal, so
+\[
+ |z-b_{w,q}|^2=|P_wz-sq|^2+|\alpha-\gamma|^2
+      <13(\tau s)^2<(R/2)^2 .\qedhere
+\]
+\end{proof}
+
+\heading{Room to move the centers}
+Write \(b_i\) for the retained lifts. For any \(b_i'\in\C^2\) with
+\(|b_i'-b_i|\le R/4\), set \(c_i=b_i'/R\). Then
+\(R K_n(c)\) is the union of the balls of radius \(R\) centered
+at \((b_i',0)\). By Lemma~\ref{lem:spacing},
+\[
+ |c_i-c_j|>192-\half>128 \qquad (i\ne j).
+\]
+Fix \(|y|\le R/2\) in the remaining \(n-2\) coordinates. By
+Lemma~\ref{lem:translated}, for each \(z\in\Sigma_\theta\) some
+index \(i\) satisfies
+\begin{equation}\label{eq:sliceroom}
+ |(z,y)-(b_i',0)|^2
+ < (R/2+R/4)^2+(R/2)^2
+ =\tfrac{13}{16}R^2<R^2 .
+\end{equation}
+Thus the compact slice \(E_y=\{z:(z,y)\in R K_n(c)\}\) contains
+\(\Sigma_\theta\). Apply Lemma~\ref{lem:translated} to \(E_y\)
+and the polynomial \(p(\,\cdot\,,y)\) for any polynomial \(p\)
+on \(\C^n\). For \(|x|\le1/2\) we obtain
+\[
+ |p(x,y)|\le\max_{z\in E_y}|p(z,y)|\le\max_{R K_n(c)}|p| .
+\]
+In dimension two we simply use \(E=R K_2(c)\).
+All points of \(R K_n(c)\) have norm at least \(1-5R/4\).
+The product just placed in the hull has norm at most
+\(1/2+R/2<1-5R/4\). Dilation, as in
+Corollary~\ref{cor:dilation}, therefore gives
+\begin{equation}\label{eq:generalproduct}
+ \ball_2(0,1/(2R))\times\ball_{n-2}(0,\half)
+ \subset\widehat{K_n(c)}\setminus K_n(c).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit}]
+For \(b_i'=b_i\) all centers have norm \(1/R=2^{1559}\). The list
+is nonempty, so its union of unit balls has distance \(1/R-1\)
+from the origin. Equation~\eqref{eq:generalproduct} gives
+\eqref{eq:unitproduct}.
+
+For the second list we approximate the lift by a rational vector
+before rounding. Define
+\begin{equation}\label{eq:rational}
+ b^0=\frac{3-|w|^2}{2}\,w+s\,q_H e(w)+s\,q_t Jw .
+\end{equation}
+With \(r_0=|w|\), the identity
+\[
+ 1-r_0(3-r_0^2)/2=(r_0-1)^2(r_0+2)/2\le8\delta^2
+\]
+bounds the error in the radial normalization. The square root
+in \eqref{eq:unitlift} differs from one by at most \(49\delta^2\).
+The tangential part of \eqref{eq:rational} is \(r_0P_w^*(sq)\),
+so its error is at most \(14\delta^2\). It follows that
+\[
+ |b^0-b|\le71\delta^2<R/8 .
+\]
+For the four real coordinates put
+\begin{equation}\label{eq:eighths}
+ (c_i)_h=\tfrac18\left\lfloor 8(b^0)_h/R+1/2\right\rfloor,
+             \qquad 1\le h\le4 .
+\end{equation}
+The error in each coordinate of \(b^0/R\) is at most \(1/16\),
+hence the Euclidean error is at most \(1/8\). Thus \(b_i'=Rc_i\)
+satisfies \(|b_i'-b_i|<R/4\). In particular
+\(\bigl||c_i|-1/R\bigr|<1/4\), and the same separation and product
+inclusion follow. This recipe uses no square roots.
+\end{proof}
+
+\heading{The two charts revisited}
+The colliding pair in Section~\ref{sec:unit} has chart indices
+\((Z,0,0,0)\) and \((Z,0,1,0)\). Their common block has the
+first color and offset zero. Its anchor is \((1,0)\). The two
+determinant terms in \eqref{eq:phase} are \(0\) and \(-P\), so
+the phases are \(0\) and \(i/H\). With the same integer triples,
+the second vector in \eqref{eq:rational} becomes
+\[
+ b^0=(1+\delta^2/2-i\delta s/H,\ -\delta^3/2+i s/H).
+\]
+The quantities \(\delta^2/2,\delta s/H,\delta^3/2\) are all
+less than \(R/16\), while \(s/(HR)=8192\). The two centers
+in \eqref{eq:eighths} are exactly \((2^{1559},0)\) and
+\((2^{1559},8192i)\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:separated}]
+We choose the parameters in order. Keep \(H,T,A_0,M\) fixed and
+put \(\Lambda_0=\max\{\Lambda,2\}\). Choose a positive dyadic
+\(\tau\le2^{-26}\) so small that
+\[
+ 8\tau(\Lambda_0+1)<\frac1{4HT}.
+\]
+Next choose a positive integer \(d\) so large that
+\((2d+1)^3(1-4\tau^2)^d<1/2\). This is possible by exponential
+decay. Set \(L=2d\), take \(B>(2d+1)^3L^2(4d)^2\), and put
+\(U=A_0MB\). The proof of Lemma~\ref{lem:periodic} gives
+\eqref{eq:multipliers} and \eqref{eq:positive} with the chosen
+decay bound in place of the estimate using \(d=1024m\).
+
+Finally take \(\delta=2^{-2a}\), \(s=2^{-3a}\), \(R=8\tau s\)
+for a sufficiently large integer \(a\). Then
+\(\delta^2/s=s/\delta=\sqrt{\delta}\) and \(P=2^a\) is divisible
+by \(HT\) for \(a\ge14\). The phase rule and the cap test still
+apply. The comparison before the last inequality in
+\eqref{eq:spacing} gives for nearby distinct charts
+\[
+ \frac{|b-b'|}{s}\ge
+ \frac{1/(2HT)-C\sqrt\delta}{1+64\delta}
+ >\frac1{4HT}>8\tau(\Lambda_0+1)
+\]
+once \(a\) is large enough. The lower bounds \(s\) within one
+chart and \(\delta\) for distant charts suffice as well.
+
+At the same time \(Us/\tau\), \(U\sqrt\delta\) and \(\delta B\)
+tend to zero. In particular we may impose
+\[
+ \begin{gathered}
+ Us\le\tau,\qquad U\sqrt\delta(1+2\sqrt\delta)\le1,\qquad
+ U(4\sqrt\delta+2\delta)<1,\\
+ 32\delta B<1/54,\qquad 71\sqrt\delta<\tau .
+ \end{gathered}
+\]
+The first four bounds give the height, gradient, Hessian and
+trace estimates of Lemma~\ref{lem:translated}, including
+\eqref{eq:unittrace}. The last gives \(71\delta^2<R/8\).
+For large \(a\) the cap and lift inequalities also hold, as does
+the strict exclusion \(1/2+R/2<1-5R/4\).
+
+Fix one such \(a\). The spherical centers have mutual distances
+greater than \(\Lambda_0+1\). The rounding construction moves each
+by less than \(1/4\) after dilation, so the distances still exceed
+\(\Lambda_0\). For either list \eqref{eq:generalproduct} contains
+the closed half-ball in every dimension. This proves the assertion
+with one finite list for each choice of centers and each \(\Lambda\).
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{Formalization and exact arithmetic}\label{sec:formal}
+
+The Lean~4 library \texttt{Kallin} uses complex Euclidean space with
+\(n\) coordinates and all complex multivariate polynomials.
+For each polynomial the hull predicate asks for a point of the
+given set at which the modulus dominates the tested value.
+On a nonempty compact set this agrees with the maximum formulation
+in Section~\ref{sec:intro}.
+
+\heading{The finite-ball question}
+For \(n\ge2\), \texttt{Kallin.disjoint\_balls} proves
+Theorem~\ref{thm:main}. It supplies a positive finite number of
+centers and positive radii, strict pairwise separation, the
+inequalities \(|c_i|>1/2+r_i\), and inclusion of the closed
+half-ball in the hull. Taking the minimum of \(|c_i|-r_i\) gives
+the stated distance bound. The theorem \texttt{Kallin.negative\_answer}
+refutes universal polynomial convexity of these finite unions in
+each such dimension. The radii in these statements are indexed
+by the balls and need not agree.
+
+\heading{The specified family}
+For \(n=m+2\) the library uses the lexicographic merger rule.
+The theorems \texttt{Kallin.proposition7} and
+\texttt{Kallin.corollary8} prove Proposition~\ref{prop:slices}
+and Corollary~\ref{cor:dilation} for that family. They include the product and slab
+bounds with radii \(2^{-1050}\) and \(2^{-1027}\) in the last
+coordinates, the dilation by \(2^{1049}\) of both centers and radii,
+and the resulting hull and distance identities. Here \(m\) is
+arbitrary, including zero. The library constructs the family and
+proves termination and the analytic estimates internally. No
+covering or hull inclusion is assumed. The separate existence proof
+of Theorem~\ref{thm:main} makes its own choice of family.
+
+For the quantitative lower bound the formal proof maximizes first
+on the unit ball and then on a local graph in a single chart.
+It thus verifies the conclusions for the specified centers without
+formalizing the global cutoff argument in
+Proposition~\ref{prop:boundary}. The library has 31 modules.
+Its checked export contains \(37{,}442\) declarations including
+dependencies. The four statements use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\heading{Scope of the scripts}
+The proofs of Theorems~\ref{thm:separated} and~\ref{thm:explicit}
+are analytic. The Lean export does not cover the phase construction,
+the unit radii, the rational centers or arbitrary separation.
+The two companion scripts use exact integer and rational arithmetic.
+The first, \texttt{verify.py}, checks the frame, trace and shear
+identities, the Fourier and cutoff bounds, the lift and merger
+estimates, and the dilation constants of Sections~\ref{sec:test}--\ref{sec:slices}.
+
+For the fixed parameters of Theorem~\ref{thm:explicit},
+\texttt{verify\_congruent.py} checks the determinant identities,
+the block and rounding rules and the scalar bounds in the separation,
+trace, covering and slice arguments. For homogeneous quadratic
+identities, basis vectors and their pairwise sums suffice by
+polarization. The program also computes individual rational centers
+and tests selected pairs. Neither script enumerates the full family
+or the Fourier sum. Lemma~\ref{lem:spacing} proves separation for
+every pair of translated lifts. The proof of Theorem~\ref{thm:separated}
+chooses the scales for arbitrary \(\Lambda\).
+
+\Needspace{7\baselineskip}
+\begingroup
+\hyphenpenalty=10000
+\heading{Author contributions and use of AI}
+This work was carried out with AI assistance from Antigravity and Codex for literature synthesis, proof exploration, computational verification, Lean 4 formalization, and manuscript preparation. All mathematical statements, proofs, and computations were independently audited and verified by the authors, who take full responsibility for the content.
+\par\endgroup
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{BF}
+U.~Backlund and A.~F\"allstr\"om,
+\doi{10.4064/cm-70-1-7-11}{\emph{The polynomial hull of unions of
+convex sets in \(\C^n\)}}, Colloq. Math. \textbf{70} (1996), no.~1, 7--11.
+
+\bibitem{G}
+S.~Gorai, \doi{10.1007/978-981-15-0422-8_14}{\emph{Some observations
+concerning polynomial convexity}}, in \emph{Mathematical Analysis and
+Applications in Modeling}, Springer Proc. Math. Stat. \textbf{302},
+Springer, Singapore, 2020, 151--161.
+
+\bibitem{IS}
+A.~J.~Izzo and E.~L.~Stout, \doi{10.1090/proc/16075}{\emph{Polynomial
+hulls of arcs and curves II}}, Proc. Amer. Math. Soc. \textbf{151}
+(2023), no.~1, 113--122.
+
+\bibitem{J}
+B.~J\"oricke, \doi{10.1307/mmj/1114021092}{\emph{A Cantor set in
+the unit sphere in \(\C^2\) with large polynomial hull}},
+Michigan Math. J. \textbf{53} (2005), no.~1, 189--207.
+
+\bibitem{K}
+E.~Kallin, \doi{10.1007/978-3-642-48016-4_26}{\emph{Polynomial
+convexity: The three spheres problem}}, in \emph{Proc. Conf. Complex
+Analysis (Minneapolis, 1964)}, Springer, Berlin, 1965, 301--304.
+
+\bibitem{L}
+N.~Levenberg, \href{https://arxiv.org/abs/math/0611249}{\emph{Approximation
+in \(\C^N\)}}, Surv. Approx. Theory \textbf{2} (2006), 92--140.
+
+\bibitem{N}
+S.~Yu.~Nemirovski, \doi{10.1070/RM2008v063n02ABEH004518}{\emph{Finite
+unions of balls in \(\C^n\) are rationally convex}}, Russian Math.
+Surveys \textbf{63} (2008), no.~2, 381--382.
+
+\bibitem{S}
+E.~L.~Stout, \doi{10.1007/978-0-8176-4538-0}{\emph{Polynomial Convexity}},
+Progress in Mathematics \textbf{261}, Birkh\"auser Boston, Boston, MA, 2007.
+
+\bibitem{V}
+A.~G.~Vitushkin, \doi{10.1070/RM2002v057n01ABEH000494}{\emph{Half a
+century as one day}}, Russian Math. Surveys \textbf{57} (2002),
+no.~1, 199--220.
+\end{thebibliography}
+
+\end{document}
