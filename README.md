@@ -49,3 +49,8 @@ tectonic --keep-logs --outdir build main.tex
 ```
 
 The [MIT license](LICENSE) covers the manuscript and companion code.
+
+
+## Lean 4 Formalization Archive (`v1.1.0`)
+
+The verified Lean 4 companion archive `KallinDisjointBalls_L77_4K_verified.tar.gz` proves Theorem 1 (`Kallin.disjoint_balls`) and the negative answer to Bishop's finite-ball polynomial convexity conjecture (`Kallin.negative_answer`) unconditionally for every complex dimension $n \ge 2$ under standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), independently checked across Lean 4 (`lake --wfail build`), `leanchecker`, `leanchecker-paranoid`, and `nanoda_bin`. The quantitative bounds and specific dilation constants of Proposition 7 and Corollary 8 remain analytic alongside `verify.py`.
