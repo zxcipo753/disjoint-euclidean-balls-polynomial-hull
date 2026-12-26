@@ -1,0 +1,30 @@
+{
+  "title": "Disjoint Euclidean balls whose polynomial hull gains interior",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-26",
+  "version": "v1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>In every complex dimension at least two, we construct a finite union of pairwise disjoint closed Euclidean balls whose polynomial hull contains a closed ball of radius one half disjoint from the union. This gives a negative answer to the unrestricted finite-ball question attributed to Bishop. The radii may differ.</p><p>A periodic perturbation of the unit sphere in complex dimension two makes the tangential trace of the defining Hessian negative outside small patches. A shear preserves the horizontal mean at each height while localizing the patches near separated lattice points. A local count bounds the number of balls in each merger. Slicing in the additional coordinates and a common dilation give the result in every higher dimension.</p>",
+  "keywords": [
+    "polynomial convexity",
+    "polynomial hulls",
+    "disjoint Euclidean balls",
+    "several complex variables",
+    "complex tangents"
+  ],
+  "language": "eng",
+  "access_right": "open",
+  "license": "MIT"
+}
