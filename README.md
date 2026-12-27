@@ -1,7 +1,7 @@
 # Disjoint Euclidean balls whose polynomial hull gains interior
 
 Peiwei Wu and Qian Peng  
-December 26, 2026, expanded December 27, 2026  
+December 26, 2026; expanded December 27, 2026  
 [Correspondence with Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Paper](main.pdf) · [LaTeX](main.tex) · [Merger checks](verify.py) · [Unit-ball checks and generator](verify_congruent.py) · [Lean 4 archive](KallinDisjointBalls_L124_verified.tar.gz)
@@ -15,7 +15,7 @@ $$
 \overline B_n(0,1/2)\subset\widehat K\setminus K .
 $$
 
-Choose the centers on a single sphere about the origin, or choose all real coordinates in $\frac18\mathbb Z$. The number of balls depends on the required separation. The construction leaves the minimum number and the four-ball case undecided.
+Choose the centers on a single sphere about the origin, or choose all real coordinates in $\frac18\mathbb Z$. The number of balls must grow with the required separation. Section 7 gives $N>1+\Lambda^2/4$. The minimum count and the case of four unrestricted radii are separate questions. For four and eight congruent balls see [Wu and Peng](https://doi.org/10.5281/zenodo.25669483).
 
 **Theorem 10.** For the explicit parameters in Sections 7–9, all center distances exceed 128. The spherical list has center norm $2^{1559}$. Each center of the rational list is less than $1/4$ from its spherical counterpart. In either case
 
@@ -26,7 +26,19 @@ $$
 
 Omit the second factor for $n=2$. For $n>2$ the hull lies in the slab $\lVert y\rVert\le1$ in the extra coordinates. The large radius applies only to the first two complex coordinates.
 
-## Two constructions
+## How large can the hull be?
+
+Section 10 allows the centers to range over the entire sphere in the chosen dimension. For fixed $n\ge2$, $\Lambda\ge2$, $0<\varepsilon<1$ and every sufficiently large $D$, the centers can have norm $D$ and mutual distances greater than $\Lambda$ with
+
+$$
+\overline B_n(0,D+1-\varepsilon)\subset\widehat K\subset\overline B_n(0,D+1).
+$$
+
+The **open** ball of radius $D-1$ misses $K$. The larger closed ball in the display meets $K$. The construction varies with the dimension and uses a common physical lattice spacing across parallel slices.
+
+Iterating a scaled family gives a self-similar Cantor set in the closed unit ball whose hull difference contains any prescribed smaller concentric closed ball. The homotheties have a common ratio and disjoint images of the closed unit ball.
+
+## Two constructions in a complex two-plane
 
 Sections 2–4 use a sheared periodic potential to localize polynomial maxima on the boundary of a deformed ball in $\mathbb C^2$. Sections 5–6 merge overlapping covering balls. This proves Theorem 1 with possibly different radii. Proposition 7 bounds the hull of the resulting unscaled family in the extra coordinates, with lower and upper radii $2^{-1050}$ and $2^{-1027}$. Corollary 8 scales every center and radius by $2^{1049}$.
 
@@ -53,7 +65,15 @@ The program prints the phase, the sheared triple and the four integers $8c$ in t
 
 ## Lean 4 verification
 
-The [companion archive](KallinDisjointBalls_L124_verified.tar.gz) contains proofs of all twelve numbered results under their stated hypotheses. The proofs construct the potential, covers and phases and establish the analytic estimates within Lean. They use no output from the Python programs. The adjacent-chart calculation in Section 7 is an unnumbered illustration outside this count.
+The [L124 archive](KallinDisjointBalls_L124_verified.tar.gz) gives end-to-end Lean 4 proofs of **all twelve numbered results** under their stated hypotheses. The proofs construct the potential, covers and phases and establish the analytic estimates within Lean. They use no output from the Python programs.
+
+**Three further consequences are proved analytically in the paper.** Neither the archive nor the Python scripts verify these arguments.
+
+- Section 7 gives the quadratic ball-count bound $N>1+\Lambda^2/4$ for counterexamples with center distances greater than $\Lambda$.
+- Section 10 fills a full-dimensional concentric ball of radius $D+1-\varepsilon$ in the hull.
+- Section 10 constructs a self-similar Cantor set whose hull difference contains any prescribed smaller concentric closed ball.
+
+The adjacent-chart example in Section 7 is a separate illustration checked by `verify_congruent.py`. It lies outside the twelve formal statements.
 
 | Result | Lean declaration | What it proves |
 | --- | --- | --- |
@@ -70,7 +90,7 @@ The [companion archive](KallinDisjointBalls_L124_verified.tar.gz) contains proof
 | Lemma 11 | `Kallin.lemma11` | Lift separation above $192R$ for distinct retained indices |
 | Lemma 12 | `Kallin.Boundary.lemma12` | Global hull inclusions for the translated potential and a lift within $R/2$ of every exceptional point |
 
-Two further results explain what the construction gives and why the number of balls must grow. `Kallin.congruent_counterexample` supplies unit balls in each dimension $n\ge2$ and an analytic disk whose image, including its boundary, lies in $\widehat K\setminus K$. For $N$ unit balls, `Kallin.fixed_count` proves polynomial convexity whenever all center distances exceed $2(N-1)$. Each list in Theorem 10 therefore has at least 66 entries.
+**Two additional Lean results** describe the hull difference and the dependence on the number of balls. `Kallin.congruent_counterexample` supplies unit balls in each dimension $n\ge2$ and an analytic disk whose image, including its boundary, lies in $\widehat K\setminus K$. For $N$ unit balls, `Kallin.fixed_count` proves polynomial convexity whenever all center distances exceed $2(N-1)$. The resulting formal lower bound for each list in Theorem 10 is 66. The paper strengthens it to 4,098 using the inequality $\ell^2\le4(N-1)$ for the minimum center distance $\ell$ of any counterexample with $N$ unit balls.
 
 ### Checking the archive
 
@@ -85,7 +105,9 @@ shasum -a 256 -c SHA256SUMS.txt
 python3 -I -B -S check_bundle.py --inspect-export
 ```
 
-These commands verify file hashes, stored checker reports, axiom dependencies and the declaration inventory without running a new kernel replay. Inside the archive, `SCOPE.md` explains the correspondence with the paper and `verification/headlines.log` gives the formal statements. The archived `reference/main.tex` is the exact source used in the recorded verification. The accompanying manuscript updates the abstract, introduction, Section 10 and disclosure. All twelve numbered statements are byte-for-byte unchanged.
+These commands verify file hashes, stored checker reports, axiom dependencies and the declaration inventory without running a new kernel replay. Inside the archive, `SCOPE.md` explains the correspondence with the paper and `verification/headlines.log` gives the formal statements. The archived `reference/main.tex` is the exact source used in the recorded verification. All twelve numbered statements in the accompanying manuscript are byte-for-byte unchanged. Section 11 describes the verification scope.
+
+Archive SHA-256 is `90278b5144a958c060f67d1f0ca212db3be982511d5d1a3944f17b05f78113bf`.
 
 ## Build and license
 
