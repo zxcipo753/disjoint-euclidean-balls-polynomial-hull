@@ -4,7 +4,7 @@ Peiwei Wu and Qian Peng
 December 26, 2026; expanded December 27, 2026  
 [Correspondence with Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Paper](main.pdf) · [LaTeX](main.tex) · [Merger checks](verify.py) · [Unit-ball checks and generator](verify_congruent.py) · [Lean 4 archive](KallinDisjointBalls_L124_verified.tar.gz)
+[Paper](main.pdf) · [LaTeX](main.tex) · [Merger checks](verify.py) · [Unit-ball checks and generator](verify_congruent.py) · [Lean 4 archive](kallin-disjoint-balls-lean4-v221.tar.gz)
 
 ## Unit balls at arbitrary separation
 
@@ -65,7 +65,7 @@ The program prints the phase, the sheared triple and the four integers $8c$ in t
 
 ## Lean 4 verification
 
-The [L124 archive](KallinDisjointBalls_L124_verified.tar.gz) gives end-to-end Lean 4 proofs of **all twelve numbered results** under their stated hypotheses. The proofs construct the potential, covers and phases and establish the analytic estimates within Lean. They use no output from the Python programs.
+The [L124 archive](kallin-disjoint-balls-lean4-v221.tar.gz) gives end-to-end Lean 4 proofs of **all twelve numbered results** under their stated hypotheses. The proofs construct the potential, covers and phases and establish the analytic estimates within Lean. They use no output from the Python programs.
 
 **Three further consequences are proved analytically in the paper.** Neither the archive nor the Python scripts verify these arguments.
 
@@ -99,7 +99,7 @@ The recorded run used Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73e
 Extract the archive in a fresh directory and run the following offline checks with Python 3.
 
 ```sh
-tar -xzf KallinDisjointBalls_L124_verified.tar.gz
+tar -xzf kallin-disjoint-balls-lean4-v221.tar.gz
 cd KallinDisjointBalls_L124
 shasum -a 256 -c SHA256SUMS.txt
 python3 -I -B -S check_bundle.py --inspect-export
