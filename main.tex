@@ -71,7 +71,8 @@ or, alternatively, with all real coordinates in \(\tfrac18\Z\).
 This disproves the finite-ball conjecture attributed to Bishop.
 We localize polynomial maxima on small patches of a deformed sphere.
 Translating a sheared lattice in each tangent chart separates the
-patches belonging to different charts.
+patches belonging to different charts. We have formalized the proofs
+of all twelve numbered results in Lean~4.
 \end{abstract}
 
 \section{The finite-ball question}\label{sec:intro}
@@ -206,6 +207,10 @@ its variation across a chart. This makes it possible to keep every
 initial ball at the same radius. The argument uses the maximum test
 and the potential of Sections~\ref{sec:test}--\ref{sec:perturb}
 without any merging.
+
+Section~\ref{sec:formal} describes the Lean~4 proofs. They include
+both constructions and the argument showing why the number of unit
+balls must grow with the prescribed separation.
 
 \section{A boundary maximum test}\label{sec:test}
 
@@ -1244,71 +1249,70 @@ with one finite list for each choice of centers and each \(\Lambda\).
 \Needspace{10\baselineskip}
 \section{Formalization and exact arithmetic}\label{sec:formal}
 
-The Lean~4 library \texttt{Kallin} uses complex Euclidean space with
-\(n\) coordinates and all complex multivariate polynomials.
-For each polynomial the hull predicate asks for a point of the
-given set at which the modulus dominates the tested value.
-On a nonempty compact set this agrees with the maximum formulation
+The Lean~4 library \texttt{Kallin} proves all twelve numbered results
+under their stated hypotheses. In the formal definition, \(z\) belongs
+to \(\widehat K\) if for each complex multivariate polynomial \(p\)
+there is a point \(w\in K\) with \(|p(z)|\le |p(w)|\). For nonempty
+compact \(K\), the library proves that this agrees with the definition
 in Section~\ref{sec:intro}.
 
-\heading{The finite-ball question}
-For \(n\ge2\), \texttt{Kallin.disjoint\_balls} proves
-Theorem~\ref{thm:main}. It supplies a positive finite number of
-centers and positive radii, strict pairwise separation, the
-inequalities \(|c_i|>1/2+r_i\), and inclusion of the closed
-half-ball in the hull. Taking the minimum of \(|c_i|-r_i\) gives
-the stated distance bound. The theorem \texttt{Kallin.negative\_answer}
-refutes universal polynomial convexity of these finite unions in
-each such dimension. The radii in these statements are indexed
-by the balls and need not agree.
+\heading{The boundary and the disjoint cover}
+Lemmas~\ref{lem:max} and~\ref{lem:periodic} give the boundary maximum
+test and the periodic potential. The formal proof differentiates
+the full sum of localized potentials, including at the edges of the
+cutoffs. It proves the trace estimate and hull inclusion of
+Proposition~\ref{prop:boundary} and the covering estimate of
+Lemma~\ref{lem:cover}. The bound in Lemma~\ref{lem:merge} holds
+for every order of legal mergers. Proposition~\ref{prop:slices} and
+Corollary~\ref{cor:dilation} use the same family, obtained by the
+lexicographic rule, before and after dilation.
 
-\heading{The specified family}
-For \(n=m+2\) the library uses the lexicographic merger rule.
-The theorems \texttt{Kallin.proposition7} and
-\texttt{Kallin.corollary8} prove Proposition~\ref{prop:slices}
-and Corollary~\ref{cor:dilation} for that family. They include the product and slab
-bounds with radii \(2^{-1050}\) and \(2^{-1027}\) in the last
-coordinates, the dilation by \(2^{1049}\) of both centers and radii,
-and the resulting hull and distance identities. Here \(m\) is
-arbitrary, including zero. The library constructs the family and
-proves termination and the analytic estimates internally. No
-covering or hull inclusion is assumed. The separate existence proof
-of Theorem~\ref{thm:main} makes its own choice of family.
+\heading{Unit balls}
+In Theorem~\ref{thm:separated} the formal proof chooses the spherical
+and eighth-grid lists in \(\C^2\) before quantifying over the ambient
+dimension. In Theorem~\ref{thm:explicit} the two lists have the same
+prescribed index set. The library constructs the phases, proves
+separation for every pair of distinct retained indices
+(Lemma~\ref{lem:spacing}) and controls the displacement under rounding.
+It also proves the global covering result for the translated potential
+(Lemma~\ref{lem:translated}). For the hull inclusions in
+Proposition~\ref{prop:slices} and Theorems~\ref{thm:separated}
+and~\ref{thm:explicit}, the formal proofs use a shorter argument
+that transfers a maximum to a local graph in a single chart.
 
-For the quantitative lower bound the formal proof maximizes first
-on the unit ball and then on a local graph in a single chart.
-It thus verifies the conclusions for the specified centers without
-formalizing the global cutoff argument in
-Proposition~\ref{prop:boundary}. The library has 31 modules.
-Its checked export contains \(37{,}442\) declarations including
-dependencies. The four statements use only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}.
+The formal proof of Theorem~\ref{thm:main} specializes
+\texttt{Kallin.congruent\_counterexample}. This result also exhibits
+a closed analytic disk lying entirely in \(\widehat K\setminus K\),
+including its boundary circle. For a fixed number of balls,
+\texttt{Kallin.fixed\_count} proves polynomial convexity for \(N\)
+unit balls when all center distances exceed \(2(N-1)\). In particular,
+each list in Theorem~\ref{thm:explicit} has at least \(66\) entries.
 
-\heading{Scope of the scripts}
-The proofs of Theorems~\ref{thm:separated} and~\ref{thm:explicit}
-are analytic. The Lean export does not cover the phase construction,
-the unit radii, the rational centers or arbitrary separation.
-The two companion scripts use exact integer and rational arithmetic.
-The first, \texttt{verify.py}, checks the frame, trace and shear
+\heading{Verification}
+The library contains \(498\) theorems in \(60\) modules.
+Both \texttt{leanchecker} and \texttt{nanoda\_bin} checked the same
+export of \(39{,}415\) declarations, including dependencies.
+The only axioms are \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The proofs use no \texttt{sorry}, \texttt{admit}
+or \texttt{native\_decide}.
+
+The two Python programs provide independent checks in exact arithmetic.
+The program \texttt{verify.py} checks the frame, trace and shear
 identities, the Fourier and cutoff bounds, the lift and merger
-estimates, and the dilation constants of Sections~\ref{sec:test}--\ref{sec:slices}.
-
-For the fixed parameters of Theorem~\ref{thm:explicit},
-\texttt{verify\_congruent.py} checks the determinant identities,
-the block and rounding rules and the scalar bounds in the separation,
-trace, covering and slice arguments. For homogeneous quadratic
-identities, basis vectors and their pairwise sums suffice by
-polarization. The program also computes individual rational centers
-and tests selected pairs. Neither script enumerates the full family
-or the Fourier sum. Lemma~\ref{lem:spacing} proves separation for
-every pair of translated lifts. The proof of Theorem~\ref{thm:separated}
-chooses the scales for arbitrary \(\Lambda\).
+estimates and the dilation constants. For the fixed parameters of
+Theorem~\ref{thm:explicit}, \texttt{verify\_congruent.py} checks the
+determinant identities, phase and rounding rules and scalar bounds.
+It also computes individual rational centers and tests selected pairs.
+The adjacent-chart example in Section~\ref{sec:unit} lies outside
+the twelve formal statements. Neither program enumerates the full
+family or the Fourier sum, and the Lean proofs use no output from
+either program.
 
 \Needspace{7\baselineskip}
 \begingroup
 \hyphenpenalty=10000
 \heading{Author contributions and use of AI}
-This work was carried out with AI assistance from Antigravity and Codex for literature synthesis, proof exploration, computational verification, Lean 4 formalization, and manuscript preparation. All mathematical statements, proofs, and computations were independently audited and verified by the authors, who take full responsibility for the content.
+This work made use of Antigravity and Codex for literature synthesis, proof checking, Lean 4 formalization, symbolic verification, and manuscript editing. All mathematical arguments, computations, and claims were verified and are the sole responsibility of the authors.
 \par\endgroup
 
 \begin{thebibliography}{9}

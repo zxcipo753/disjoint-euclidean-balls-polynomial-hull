@@ -4,7 +4,7 @@ Peiwei Wu and Qian Peng
 December 26, 2026, expanded December 27, 2026  
 [Correspondence with Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Paper](main.pdf) · [LaTeX](main.tex) · [Merger checks](verify.py) · [Unit-ball checks and generator](verify_congruent.py) · [Lean 4 archive](KallinDisjointBalls_L84B_4K_verified.tar.gz)
+[Paper](main.pdf) · [LaTeX](main.tex) · [Merger checks](verify.py) · [Unit-ball checks and generator](verify_congruent.py) · [Lean 4 archive](KallinDisjointBalls_L124_verified.tar.gz)
 
 ## Unit balls at arbitrary separation
 
@@ -41,7 +41,7 @@ python3 -I -B -S verify.py
 python3 -I -B -S verify_congruent.py
 ```
 
-The first checks the algebra and scalar bounds for the merger construction. The second checks the determinant identities, phase rule, scale inequalities, rounding and slice margins for Theorem 10. It also tests 640 neighboring-block constraints and 36 distances between nine sample centers. The proof for all indices and the argument for arbitrary $\Lambda$ are analytic. Neither program enumerates the full family or the Fourier series.
+The first checks the algebra and scalar bounds for the merger construction. The second checks the determinant identities, phase rule, scale inequalities, rounding and slice margins for Theorem 10. It also tests 640 neighboring-block constraints and 36 distances between nine sample centers. The Lean proofs cover all indices and arbitrary $\Lambda$. Neither program enumerates the full family or the Fourier series.
 
 To compute a single center from the rational list, supply the seven integers $m_1,m_2,m_3,m_4,k,\ell,j$. The symbol `Z` stands for $2^{1024}$. For example,
 
@@ -53,25 +53,39 @@ The program prints the phase, the sheared triple and the four integers $8c$ in t
 
 ## Lean 4 verification
 
-The [companion archive](KallinDisjointBalls_L84B_4K_verified.tar.gz) contains the 31 Lean project modules, the dependency lockfile, the compressed proof export, recorded verification results and instructions for replay. It uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The 392 explicitly named project declarations expand to 37,442 declarations including dependencies. The four results use only `propext`, `Classical.choice` and `Quot.sound`.
+The [companion archive](KallinDisjointBalls_L124_verified.tar.gz) contains proofs of all twelve numbered results under their stated hypotheses. The proofs construct the potential, covers and phases and establish the analytic estimates within Lean. They use no output from the Python programs. The adjacent-chart calculation in Section 7 is an unnumbered illustration outside this count.
 
-| Result | Export | Scope |
+| Result | Lean declaration | What it proves |
 | --- | --- | --- |
-| Theorem 1 | `Kallin.disjoint_balls` | Strict separation, distance from zero and the entire closed half-ball in the hull for every $n\ge2$ |
-| Negative answer | `Kallin.negative_answer` | Refutation of universal polynomial convexity for finite disjoint families with positive radii |
-| Proposition 7 | `Kallin.proposition7` | Both the product and slab inclusions for the specified merged family |
-| Corollary 8 | `Kallin.corollary8` | Dilation of this same family, hull covariance, distance, gaps and the closed half-ball |
+| Theorem 1 | `Kallin.theorem1` | Strict separation, distance from zero greater than $1/2$ and the closed half-ball in the hull |
+| Lemma 2 | `Kallin.Boundary.lemma2` | Boundary maximum test for a regular sublevel set |
+| Lemma 3 | `Kallin.Boundary.lemma3` | Lattice separation, periodic potential, derivative bounds and horizontal Laplacian estimate |
+| Proposition 4 | `Kallin.Boundary.proposition4` | Regular boundary, negative trace off the exceptional set and hull inclusion for every compact cover |
+| Lemma 5 | `Kallin.Boundary.lemma5` | Every exceptional point lies within $5\tau s$ of a retained center |
+| Lemma 6 | `Kallin.lemma6` | At most $M$ original indices per ball at every stage, for every legal merger order |
+| Proposition 7 | `Kallin.proposition7` | Product and slab bounds for the specified merged family |
+| Corollary 8 | `Kallin.corollary8` | Hull and distance identities, separation and half-ball inclusion after dilation |
+| Theorem 9 | `Kallin.theorem9` | Spherical and eighth-grid lists chosen for each separation bound before the dimension is specified |
+| Theorem 10 | `Kallin.theorem10` | Both lists on the prescribed index set, separation above 128, product inclusion and exact spherical distance |
+| Lemma 11 | `Kallin.lemma11` | Lift separation above $192R$ for distinct retained indices |
+| Lemma 12 | `Kallin.Boundary.lemma12` | Global hull inclusions for the translated potential and a lift within $R/2$ of every exceptional point |
 
-The formal proof of the quantitative lower bound uses a local graph maximum argument. Section 10 explains the relation to the global cutoff proof. The unit-ball theorems, the local phase rule and the rational construction are outside the Lean export.
+Two further results explain what the construction gives and why the number of balls must grow. `Kallin.congruent_counterexample` supplies unit balls in each dimension $n\ge2$ and an analytic disk whose image, including its boundary, lies in $\widehat K\setminus K$. For $N$ unit balls, `Kallin.fixed_count` proves polynomial convexity whenever all center distances exceed $2(N-1)$. Each list in Theorem 10 therefore has at least 66 entries.
 
-To check the archive, extract it into a fresh directory and run the following commands. The receipt check uses Python and the `zstd` executable. It verifies recorded results and file identities. The archive README gives separate commands for kernel replay and a fresh build.
+### Checking the archive
+
+The recorded run used Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The 60 project modules contain 498 theorems. Both `leanchecker` and `nanoda_bin` accepted the same export of 39,415 declarations including dependencies. The only axioms are `propext`, `Classical.choice` and `Quot.sound`. The project uses no `sorry`, `admit` or `native_decide`.
+
+Extract the archive in a fresh directory and run the following offline checks with Python 3.
 
 ```sh
-tar -xzf KallinDisjointBalls_L84B_4K_verified.tar.gz
-cd KallinDisjointBalls_L84B
+tar -xzf KallinDisjointBalls_L124_verified.tar.gz
+cd KallinDisjointBalls_L124
 shasum -a 256 -c SHA256SUMS.txt
-python3 -I -B -S verification/check_receipts.py ../main.tex
+python3 -I -B -S check_bundle.py --inspect-export
 ```
+
+These commands verify file hashes, stored checker reports, axiom dependencies and the declaration inventory without running a new kernel replay. Inside the archive, `SCOPE.md` explains the correspondence with the paper and `verification/headlines.log` gives the formal statements. The archived `reference/main.tex` is the exact source used in the recorded verification. The accompanying manuscript updates the abstract, introduction, Section 10 and disclosure. All twelve numbered statements are byte-for-byte unchanged.
 
 ## Build and license
 
